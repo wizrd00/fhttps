@@ -71,7 +71,7 @@ def start(task_num : int, host : str, port : int) -> None :
 	return
 
 def main() :
-	host, port = ("lms.ikiu.ac.ir", 443)
+	host, port = (input("Host : "), int(input("Port : ")))
 	proc = list()
 	x = os.uname()
 	print(f"\nuser {x.nodename} on {x.sysname}-{x.machine} using Cpython {os.sys.version}")
